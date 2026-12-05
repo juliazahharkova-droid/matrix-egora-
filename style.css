@@ -1,0 +1,1995 @@
+
+/* ========================================
+   1. ОСНОВНЫЕ НАСТРОЙКИ
+======================================== */
+
+:root {
+  --bg: #f4efe7;
+  --paper: #fbf8f2;
+  --paper-2: #eee5d8;
+  --ink: #403329;
+  --muted: #857568;
+  --line: #d9cbbb;
+  --gold: #a77c4f;
+  --gold-dark: #805b39;
+  --dark: #e9dfd2;
+  --cream: #f8f3eb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Manrope, Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.75;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.ambient {
+  display: none;
+}
+
+
+/* ========================================
+   2. ШАПКА И НАВИГАЦИЯ
+======================================== */
+
+.topbar {
+  height: 78px;
+  padding: 0 7vw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #dfd2c2;
+  position: absolute;
+  z-index: 5;
+  top: 0;
+  width: 100%;
+  background: rgba(248, 243, 235, .94);
+  backdrop-filter: blur(16px);
+}
+
+.brand {
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-weight: 700;
+  color: #594638;
+}
+
+.brand-mark {
+  color: #d8b27f;
+  font-size: 20px;
+  margin-right: 8px;
+}
+
+.brand-light {
+  color: #a48b72;
+  font-weight: 400;
+}
+
+.topbar nav {
+  display: flex;
+  gap: 32px;
+}
+
+.topbar nav a {
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: #594638;
+  transition: .2s;
+}
+
+.topbar nav a:hover {
+  color: #a77c4f;
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: 0;
+  color: #594638;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+
+/* ========================================
+   3. ГЛАВНЫЙ ЭКРАН
+======================================== */
+
+.hero {
+  min-height: 660px;
+  padding: 160px 10vw 85px;
+  display: grid;
+  grid-template-columns: 1fr .85fr;
+  align-items: center;
+  gap: 8vw;
+  position: relative;
+  background: #eee5d8;
+  color: var(--ink);
+}
+
+.hero:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 75% 42%,
+    rgba(190, 157, 117, .22),
+    transparent 36%
+  );
+  pointer-events: none;
+}
+
+.eyebrow,
+.section-kicker,
+.mini-label {
+  font-size: 10px;
+  letter-spacing: 2.6px;
+  color: #9a7958;
+  font-weight: 700;
+}
+
+.eyebrow span {
+  display: inline-block;
+  width: 25px;
+  height: 1px;
+  background: #c7a77e;
+  vertical-align: middle;
+  margin-right: 10px;
+}
+
+.hero h1 {
+  font: 500 clamp(76px, 10vw, 138px)/.83 'Cormorant Garamond', serif;
+  letter-spacing: -4px;
+  margin: 35px 0;
+  color: #45372c;
+}
+
+.hero h1 em,
+.section h2 em,
+.final-section h2 em {
+  font-weight: 400;
+  color: var(--gold);
+}
+
+.hero-sub {
+  max-width: 430px;
+  color: #78695b;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.primary-link {
+  display: inline-flex;
+  gap: 36px;
+  align-items: center;
+  margin-top: 35px;
+  padding: 13px 20px;
+  background: #8c6745;
+  color: #fffaf2;
+  border: 1px solid #8c6745;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.primary-link span {
+  font-size: 20px;
+}
+
+.hero-note {
+  margin-top: 30px;
+  color: #92785f;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.hero-bottom {
+  position: absolute;
+  bottom: 30px;
+  left: 10vw;
+  right: 10vw;
+  display: flex;
+  justify-content: space-between;
+  color: #92785f;
+  font-size: 9px;
+  letter-spacing: 2px;
+  border-top: 1px solid #d9cbbb;
+  padding-top: 12px;
+}
+
+.hero-art {
+  position: relative;
+  width: min(42vw, 470px);
+  aspect-ratio: 1 / 1;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 55px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    #f9f4ec 0 34%,
+    #e8dccb 35% 36%,
+    #f2e9dc 37% 62%,
+    #e5d7c5 63% 64%,
+    #f5eee4 65%
+  );
+  border: 1px solid #d4c2ad;
+  box-shadow: 0 25px 65px #80634520;
+}
+
+.hero-art-number {
+  font: clamp(110px, 20vw, 230px)/.8 'Cormorant Garamond', serif;
+  color: #9e7954;
+  z-index: 2;
+}
+
+.hero-art-caption {
+  position: absolute;
+  bottom: 18%;
+  font: 10px Manrope, sans-serif;
+  letter-spacing: 3px;
+  color: #8e765d;
+}
+
+.hero-art-star {
+  position: absolute;
+  top: 15%;
+  right: 22%;
+  font-size: 30px;
+  color: #ad8b65;
+}
+
+.hero-art-orbit {
+  position: absolute;
+  border: 1px solid #b99b78;
+  border-radius: 50%;
+  inset: 10%;
+  transform: rotate(-25deg);
+}
+
+.orbit-two {
+  inset: 18%;
+  transform: rotate(35deg);
+  border-color: #d0b99e;
+}
+
+.hero-matrix {
+  width: 100%;
+  max-width: 520px;
+  margin: 20px auto 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-matrix img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+
+/* ========================================
+   4. ОБЩИЕ СЕКЦИИ И ЗАГОЛОВКИ
+======================================== */
+
+.section {
+  padding: 110px 12vw;
+  position: relative;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.section-kicker {
+  margin-bottom: 28px;
+}
+
+.section h2 {
+  font: 500 clamp(43px, 6vw, 72px)/1.02 'Cormorant Garamond', serif;
+  margin: 0 0 20px;
+  letter-spacing: -1px;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 40px;
+  margin-bottom: 45px;
+}
+
+.section-heading h2 {
+  margin: 0;
+}
+
+.section-heading > p {
+  max-width: 330px;
+  color: #77706d;
+  font-size: 12px;
+  margin: 0 0 8px;
+}
+
+.section-heading p,
+.prose p,
+.section p {
+  color: #78695d;
+}
+
+.intro {
+  background: #e9e1d6;
+  color: #24212a;
+}
+
+.intro .section-kicker {
+  color: #98744d;
+}
+
+.intro-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 9vw;
+}
+
+.intro h2 em {
+  color: #98744d;
+}
+
+.lead {
+  font: italic 24px 'Cormorant Garamond', serif;
+  color: #96734f;
+  margin: 0;
+}
+
+.prose {
+  color: #5d5755;
+  font-size: 14px;
+}
+
+.quote-card {
+  margin-top: 60px;
+  padding: 28px 35px;
+  border-left: 2px solid #b18b5c;
+  background: #e8ddcf;
+}
+
+.quote-card span {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #8b6a48;
+}
+
+.quote-card p {
+  font: italic 27px/1.35 'Cormorant Garamond', serif;
+  margin: 12px 0 0;
+  color: #574536;
+}
+
+.dark-section {
+  background: #eee5d8;
+  color: var(--ink);
+}
+
+.dark-section:before,
+.dark-section:after {
+  display: none;
+}
+
+
+/* ========================================
+   5. КАРТЫ АРКАНОВ
+======================================== */
+
+.arcana-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.arcana-card {
+  background: var(--paper);
+  color: #49382c;
+  border: 1px solid #dfd2c2;
+  padding: 30px 32px;
+  min-height: 320px;
+  box-shadow: 0 12px 35px #765b3b0d;
+}
+
+.arcana-card.featured {
+  background: #fbf8f2;
+  border-color: #dfd2c2;
+}
+
+.arcana-top {
+  display: flex;
+  justify-content: space-between;
+  color: #a0805f;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.arcana-symbol {
+  font: 45px 'Cormorant Garamond', serif;
+  color: #b18b62;
+  margin: 20px 0 0;
+}
+
+.arcana-card h3 {
+  font: 500 30px 'Cormorant Garamond', serif;
+  margin: 0 0 10px;
+  color: #49382c;
+}
+
+.arcana-card p {
+  font-size: 12px;
+  color: #78695d;
+  line-height: 1.8;
+}
+
+.arcana-card .card-emphasis {
+  color: #8e6845;
+  border-top: 1px solid #ffffff18;
+  padding-top: 14px;
+  margin-top: 18px;
+}
+
+.arcana-photo {
+  position: relative;
+  margin: 18px 0 20px;
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  background: #e8ddcf;
+  border: 1px solid #d7c5af;
+  border-radius: 3px;
+  box-shadow: 0 8px 22px #765b3b0d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.arcana-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain !important;
+  background: #fff;
+  display: block;
+  position: relative;
+  z-index: 2;
+}
+
+.arcana-photo:not(.loaded) img {
+  display: none;
+}
+
+.arcana-photo.loaded img {
+  display: block;
+}
+
+.photo-placeholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 7px;
+  text-align: center;
+  padding: 18px;
+  color: #a17b55;
+}
+
+.photo-placeholder span {
+  font: 36px 'Cormorant Garamond', serif;
+}
+
+.photo-placeholder b {
+  font: 24px 'Cormorant Garamond', serif;
+  color: #594638;
+  font-weight: 500;
+}
+
+.photo-placeholder small {
+  font: 9px Manrope, sans-serif;
+  color: #8b7b6c;
+  letter-spacing: .3px;
+}
+
+.arcana-photo.loaded .photo-placeholder {
+  display: none;
+}
+
+.arcana-card .arcana-photo {
+  width: 100%;
+  max-width: 230px;
+  height: 345px;
+  margin: 18px auto;
+}
+
+.arcana-card .arcana-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.large-photo {
+  height: 360px;
+  max-width: 380px;
+  margin: 28px 0 0;
+  background: #e7dccd;
+  border-color: #a88b624d;
+}
+
+.large-photo .photo-placeholder {
+  color: #98744d;
+}
+
+.large-photo .photo-placeholder b {
+  color: #594638;
+}
+
+.large-photo .photo-placeholder small {
+  color: #8b7b6c;
+}
+
+.line-photo {
+  width: 300px;
+  height: 300px;
+  margin: 0 auto 18px;
+  max-width: 300px;
+}
+.line-photo-main .arcana-photo {
+  width: 300px;
+  height: 300px;
+  max-width: 300px;
+  margin: 0 auto;
+}
+
+.line-item .arcana-photo {
+  grid-column: 2;
+  grid-row: 1;
+  max-width: 250px;
+}
+
+.line-item > div:not(.arcana-photo) {
+  grid-column: 2;
+}
+
+.money-card .arcana-photo {
+  height: 230px;
+  margin: 10px 0 18px;
+  background: #e7dccd;
+}
+
+.money-card .photo-placeholder {
+  color: #98744d;
+}
+
+.money-card .photo-placeholder b {
+  color: #332d2d;
+}
+
+.money-card .photo-placeholder small {
+  color: #716762;
+}
+
+.timeline-photo {
+  height: 165px;
+  margin: 10px 0 12px;
+  max-width: 190px;
+}
+
+.qualities .arcana-photo {
+  height: 190px;
+  margin: 12px 0;
+}
+
+.qualities .photo-placeholder b {
+  font-size: 21px;
+}
+
+.photo-hint {
+  font-size: 11px;
+  color: #8b7b6c;
+  max-width: 360px;
+  line-height: 1.6;
+  margin-top: 12px;
+}
+
+
+/* ========================================
+   6. КАРМИЧЕСКИЙ ХВОСТ
+======================================== */
+
+.tail-block {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  grid-template-areas:
+    "info photo"
+    "steps photo"
+    "lesson lesson";
+  gap: 25px 35px;
+  align-items: start;
+  max-width: 1050px;
+  margin: 55px auto 0;
+  padding: 35px 0 0;
+  border-top: 1px solid #d5c4b1;
+  background: #e6d9c8;
+  color: #594638;
+}
+
+.tail-info {
+  grid-area: info;
+  align-self: start;
+  padding-left: 25px;
+  padding-top: 0;
+}
+
+.tail-info .mini-label {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #98744d;
+}
+
+.tail-info h3 {
+  font: 48px 'Cormorant Garamond', serif;
+  margin: 12px 0 4px;
+  color: #59412e;
+}
+
+.tail-info > p {
+  color: #806348;
+  font-size: 14px;
+  margin: 0 0 15px;
+}
+
+.tail-intro {
+  max-width: 570px;
+  color: #705941;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.tail-photos {
+  grid-area: photo;
+  grid-row: 1 / 3;
+  width: 300px;
+  height: 455px;
+  margin: 0;
+  justify-self: center;
+}
+
+.tail-photos .arcana-photo {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  background: transparent;
+  border: none;
+  box-shadow: 0 8px 22px #765b3b18;
+  overflow: hidden;
+}
+
+.tail-photos .arcana-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover !important;
+  object-position: center;
+  background: transparent;
+  transform: scale(1.02);
+}
+
+.tail-steps {
+  grid-area: steps;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 25px minmax(0, 1fr) 25px minmax(0, 1fr);
+  align-items: stretch;
+  gap: 10px;
+  margin-top: 0;
+}
+
+.tail-step {
+  min-width: 0;
+  padding: 18px 17px;
+  background: #f3eadf;
+  border: 1px solid #d6c3ad;
+  border-radius: 4px;
+}
+
+.tail-number {
+  display: block;
+  font: 32px 'Cormorant Garamond', serif;
+  color: #98744d;
+  margin-bottom: 7px;
+}
+
+.tail-step h4 {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #59412e;
+  margin: 0 0 8px;
+}
+
+.tail-step p {
+  color: #806b56;
+  font-size: 11px;
+  line-height: 1.65;
+  margin: 0;
+}
+
+.tail-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #a77c4f;
+  font-size: 21px;
+}
+
+.tail-lesson {
+  grid-area: lesson;
+  text-align: center;
+  padding: 20px 25px;
+  margin-top: 0;
+  background: #f3eadf;
+  border: 1px solid #c9ad8d;
+  border-radius: 4px;
+}
+
+.tail-lesson span {
+  display: block;
+  color: #98744d;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-bottom: 9px;
+}
+
+.tail-lesson h4 {
+  font: 23px 'Cormorant Garamond', serif;
+  line-height: 1.4;
+  color: #59412e;
+  margin: 0;
+}
+
+
+/* ========================================
+   7. ЛИНИИ И ОТНОШЕНИЯ
+======================================== */
+
+.line-arcana {
+  max-width: 800px;
+  margin: 0 auto 55px;
+}
+
+.line-item {
+  display: grid;
+  grid-template-columns: 100px minmax(0, 1fr);
+  gap: 30px;
+  padding: 25px 0;
+  border-bottom: 1px solid #ddcfbf;
+}
+
+.line-item .number {
+  font: 66px/.9 'Cormorant Garamond', serif;
+  color: #876342;
+}
+
+.line-item h3 {
+  font: 30px 'Cormorant Garamond', serif;
+  margin: 0 0 6px;
+  color: #49382c;
+}
+
+.line-item p {
+  max-width: 680px;
+  color: #78695d;
+  font-size: 13px;
+  margin: 0;
+}
+
+.heart-icon {
+  color: #b47e70;
+  font-family: Manrope, sans-serif;
+}
+
+.pale {
+  background: #f9f4ec;
+  border-left-color: #d0a979;
+}
+
+.pale p {
+  color: #6f5c4b;
+}
+
+.compare {
+  margin-top: 60px;
+  border-top: 1px solid #d9cbbb;
+}
+
+.compare-head,
+.compare-row {
+  display: grid;
+  grid-template-columns: 1fr 50px 1fr;
+  gap: 20px;
+  padding: 17px 10px;
+  border-bottom: 1px solid #e4d8ca;
+}
+
+.compare-head {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #987858;
+}
+
+.compare-row {
+  font-size: 12px;
+  color: #6d5b4b;
+}
+
+.compare-row b {
+  text-align: center;
+  color: #a77c4f;
+}
+
+
+/* ========================================
+   8. ДЕНЬГИ
+======================================== */
+
+.money-section {
+  background: #eee5d8;
+  color: var(--ink);
+}
+
+.money-section .section-kicker {
+  color: #98744d;
+}
+
+.money-section .section-heading > p {
+  color: #77706d;
+}
+
+.money-section h2 em {
+  color: #98744d;
+}
+
+.money-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.money-card {
+  padding: 30px 25px;
+  border: 1px solid #dfd2c2;
+  background: var(--paper);
+  min-height: 240px;
+}
+
+.money-card > span {
+  font: 40px 'Cormorant Garamond', serif;
+  color: #a27e55;
+}
+
+.money-card h3 {
+  font: 500 30px 'Cormorant Garamond', serif;
+  margin: 12px 0;
+  color: #49382c;
+}
+
+.money-card p,
+.money-conclusion {
+  font-size: 12px;
+  color: #625b57;
+}
+
+.money-conclusion {
+  max-width: 1100px;
+  margin: 30px auto 0;
+  padding: 30px 45px;
+
+  background: #f3eadf;
+  border: 1px solid #c9ad8d;
+  border-radius: 5px;
+
+  box-shadow:
+    inset 0 0 0 5px #f3eadf,
+    inset 0 0 0 6px #dfcbb5,
+    0 8px 24px #765b3b0d;
+
+  color: #594638;
+  font-size: 16px;
+  line-height: 1.9;
+  text-align: center;
+}
+
+
+/* ========================================
+   9. ВОЗРАСТНЫЕ ПЕРИОДЫ
+======================================== */
+
+.age-section {
+  background: #eee5d8;
+}
+
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  position: relative;
+}
+
+.timeline:before {
+  content: "";
+  position: absolute;
+  top: 20px;
+  left: 5%;
+  right: 5%;
+  height: 1px;
+  background: #6c5a49;
+}
+
+.timeline-item {
+  position: relative;
+  padding: 52px 15px 15px;
+  background: var(--paper);
+  border: 1px solid #dfd2c2;
+}
+
+.timeline-item:before {
+  content: "";
+  position: absolute;
+  top: 14px;
+  left: 15px;
+  width: 13px;
+  height: 13px;
+  border: 1px solid #c4a174;
+  background: #fbf8f2;
+  border-radius: 50%;
+}
+
+.timeline-item.current:before {
+  background: #c4a174;
+  box-shadow: 0 0 0 6px #c4a17422;
+}
+
+.timeline-item span {
+  display: block;
+  color: #a77c4f;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.timeline-item b {
+  display: block;
+  font: 22px 'Cormorant Garamond', serif;
+  margin: 8px 0;
+}
+
+.timeline-item p {
+  font-size: 11px;
+  color: #78695d;
+  max-width: 180px;
+}
+
+.age-note {
+  margin-top: 45px;
+  padding: 25px 30px;
+  background: #e8ddcf;
+  border: 1px solid #dfd2c2;
+}
+
+.age-note b {
+  color: #805f40;
+  font: 24px 'Cormorant Garamond', serif;
+}
+
+.age-note p {
+  font-size: 12px;
+  color: #6f5c4b;
+  margin: 7px 0 0;
+}
+
+
+/* ========================================
+   10. БУДУЩАЯ ЖЕНА И КАЧЕСТВА
+======================================== */
+
+.wife-section {
+  background: #e9e1d6;
+  color: #28232a;
+}
+
+.wife-section .section-kicker,
+.wife-section h2 em {
+  color: #98744d;
+}
+
+.wife-section .section-heading > p {
+  color: #77706d;
+}
+
+.qualities {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: #c9bdae;
+  border: 1px solid #c9bdae;
+}
+
+.qualities article {
+  background: var(--paper);
+  padding: 27px 25px;
+  min-height: 240px;
+  border: 1px solid #dfd2c2;
+}
+
+.qualities article > span {
+  font: 34px 'Cormorant Garamond', serif;
+  color: #a77c4f;
+}
+
+.qualities h3 {
+  font: 500 30px 'Cormorant Garamond', serif;
+  margin: 10px 0;
+  color: #49382c;
+}
+
+.qualities p {
+  font-size: 11px;
+  color: #665e5a;
+}
+
+.qualities small {
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: #a77c4f;
+}
+
+
+/* ========================================
+   11. ЧАКРЫ
+======================================== */
+
+.chakra-section {
+  background: #f1ece5;
+  color: #28232a;
+}
+
+.chakra-section .section-kicker,
+.chakra-section h2 em {
+  color: #98744d;
+}
+
+.chakra-section .section-heading > p {
+  color: #77706d;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  color: #5d4b3b;
+}
+
+th {
+  text-align: left;
+  background: #e8ddcf;
+  color: #805f40;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  font-weight: 600;
+}
+
+td,
+th {
+  padding: 15px 18px;
+  border-bottom: 1px solid #e4d8ca;
+}
+
+td:not(:first-child) {
+  font: 20px 'Cormorant Garamond', serif;
+}
+
+tr.total {
+  font-weight: 700;
+  background: #eee5d8;
+}
+
+.chakra-notes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px 40px;
+  margin-top: 35px;
+}
+
+.chakra-notes p {
+  font-size: 12px;
+  color: #625b57;
+  margin: 0;
+}
+
+.chakra-notes b {
+  color: #96734f;
+}
+
+.chakra-visual {
+  margin: 0 auto 25px;
+  padding: 26px;
+  text-align: center;
+  max-width: 440px;
+  background: #e8ddcf;
+  border: 1px solid #d9cbbb;
+}
+
+.chakra-ornament {
+  display: block;
+  color: #a77c4f;
+  font-size: 26px;
+}
+
+.chakra-visual p {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #967958;
+}
+
+.chakra-visual strong {
+  font: 24px 'Cormorant Garamond', serif;
+  color: #594638;
+}
+
+
+/* ========================================
+   12. ЗАКЛЮЧИТЕЛЬНЫЙ РАЗДЕЛ
+======================================== */
+
+.final-section {
+  background: #e8ddcf;
+  text-align: center;
+  padding: 130px 12vw;
+}
+
+.final-section h2 {
+  font-size: clamp(48px, 7vw, 86px);
+  margin: 0 auto 25px;
+  color: #49382c;
+}
+
+.final-lead {
+  font: italic 25px 'Cormorant Garamond', serif;
+  color: #a77c4f;
+}
+
+.final-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  max-width: 800px;
+  margin: 40px auto 0;
+  text-align: left;
+  color: #6f5c4b;
+  font-size: 12px;
+}
+
+
+/* ========================================
+   13. СПИСОК ЗАДАНИЙ И ПРОГРЕСС
+======================================== */
+
+.action-section {
+  background: #f4efe7;
+  color: #28232a;
+}
+
+.action-section .section-kicker,
+.action-section h2 em {
+  color: #98744d;
+}
+
+.action-section .section-heading > p {
+  color: #77706d;
+}
+
+.progress-box {
+  max-width: 850px;
+  margin: 0 auto;
+  background: #fbf8f2;
+  border: 1px solid #d4c9bb;
+  padding: 30px;
+}
+
+.progress-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: #8c6b4c;
+}
+
+.progress-top b {
+  letter-spacing: 0;
+  font-size: 11px;
+}
+
+.progress-track {
+  height: 4px;
+  background: #e5d9ca;
+  margin: 15px 0 25px;
+}
+
+.progress-track div {
+  height: 100%;
+  width: 0;
+  background: #a77c4f;
+  transition: .3s;
+}
+
+.tasks {
+  display: grid;
+  gap: 0;
+}
+
+.tasks label {
+  display: flex;
+  gap: 15px;
+  padding: 17px 0;
+  border-top: 1px solid #e3d7c8;
+  cursor: pointer;
+  color: #594638;
+}
+
+.tasks input {
+  accent-color: #98744d;
+  margin-top: 5px;
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.tasks b {
+  display: block;
+  font-size: 12px;
+}
+
+.tasks small {
+  display: block;
+  color: #857568;
+  font-size: 11px;
+  margin-top: 3px;
+}
+
+.tasks label.done b {
+  text-decoration: line-through;
+  color: #9b9187;
+}
+
+
+/* ========================================
+   14. ФУТЕР
+======================================== */
+
+footer {
+  padding: 30px 7vw;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  color: #745b43;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  border-top: 1px solid #d6c5b2;
+  background: #e5d9ca;
+}
+
+footer span:first-child {
+  color: #8a6643;
+  font-weight: 700;
+}
+
+footer a {
+  color: #8a6643;
+}
+
+
+/* ========================================
+   15. ДОПОЛНИТЕЛЬНЫЕ ИЗОБРАЖЕНИЯ
+======================================== */
+
+.intro .large-photo {
+  background: #d9d0c4;
+}
+
+
+/* ========================================
+   16. АДАПТАЦИЯ ДЛЯ ПЛАНШЕТОВ
+======================================== */
+
+@media (max-width: 800px) {
+
+  .topbar {
+    padding: 0 6vw;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .topbar nav {
+    display: none;
+    position: absolute;
+    top: 77px;
+    left: 0;
+    width: 100%;
+    padding: 20px 6vw;
+    background: #fbf8f2;
+    border: 1px solid #dfd2c2;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .topbar nav.open {
+    display: flex;
+  }
+
+  .topbar nav a {
+    color: #594638;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 135px 8vw 80px;
+    gap: 55px;
+    min-height: unset;
+  }
+
+  .hero-copy {
+    text-align: center;
+  }
+
+  .hero-sub {
+    margin: auto;
+  }
+
+  .matrix-frame {
+    max-width: 390px;
+  }
+
+  .matrix-image-wrap {
+    height: 420px;
+  }
+
+  .hero-art {
+    width: min(72vw, 360px);
+    margin: 10px auto 55px;
+  }
+
+  .hero-bottom {
+    left: 8vw;
+    right: 8vw;
+  }
+
+  .section {
+    padding: 80px 8vw;
+  }
+
+  .intro-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .section-heading {
+    display: block;
+  }
+
+  .section-heading > p {
+    margin-top: 15px;
+  }
+
+  .large-photo {
+    height: 330px;
+    max-width: 100%;
+  }
+
+  .line-item {
+    grid-template-columns: 65px minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .line-item .arcana-photo {
+    grid-column: 2;
+    max-width: 100%;
+  }
+
+  .timeline-photo {
+    max-width: 100%;
+    height: 190px;
+  }
+
+  .tail-block {
+    grid-template-columns: minmax(0, 1fr) 260px;
+    grid-template-areas:
+      "info photo"
+      "steps steps"
+      "lesson lesson";
+    gap: 22px;
+  }
+
+  .tail-info {
+    padding-left: 10px;
+  }
+
+  .tail-photos {
+    width: 260px;
+    height: 395px;
+  }
+
+  .timeline {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .timeline:before {
+    top: 10px;
+    bottom: 10px;
+    left: 21px;
+    width: 1px;
+    height: auto;
+  }
+
+  .timeline-item {
+    padding: 15px 15px 15px 45px;
+  }
+
+  .timeline-item:before {
+    top: 19px;
+    left: 15px;
+  }
+
+  .timeline-item p {
+    max-width: none;
+  }
+
+  .qualities {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .money-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .money-card {
+    min-height: 0;
+  }
+
+  .final-columns {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .chakra-notes {
+    grid-template-columns: 1fr;
+  }
+
+  footer {
+    flex-wrap: wrap;
+  }
+}
+
+
+/* ========================================
+   17. АДАПТАЦИЯ ДЛЯ ТЕЛЕФОНОВ
+======================================== */
+
+@media (max-width: 520px) {
+
+  .hero h1 {
+    font-size: 82px;
+  }
+
+  .hero-art {
+    width: 78vw;
+  }
+
+  .hero-art-caption {
+    font-size: 8px;
+    letter-spacing: 2px;
+  }
+
+  .hero-bottom {
+    color: #92785f;
+  }
+
+  .matrix-image-wrap {
+    height: 360px;
+  }
+
+  .arcana-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .arcana-card {
+    min-height: 0;
+  }
+
+  .arcana-photo {
+    height: 205px;
+  }
+
+  .arcana-card .arcana-photo {
+    height: 225px;
+  }
+
+  .line-photo {
+    height: 190px;
+  }
+
+  .line-item {
+    grid-template-columns: 65px minmax(0, 1fr);
+  }
+
+  .line-item .number {
+    font-size: 52px;
+  }
+
+  .qualities {
+    grid-template-columns: 1fr;
+  }
+
+  .qualities article {
+    min-height: 0;
+  }
+
+  .qualities .arcana-photo {
+    height: 220px;
+  }
+
+  .tail-block {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "info"
+      "photo"
+      "steps"
+      "lesson";
+    gap: 20px;
+    padding-top: 25px;
+  }
+
+  .tail-info {
+    padding-left: 0;
+  }
+
+  .tail-info h3 {
+    font-size: 42px;
+  }
+
+  .tail-photos {
+    width: min(300px, 100%);
+    height: 455px;
+    justify-self: center;
+  }
+
+  .tail-steps {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .tail-arrow {
+    transform: rotate(90deg);
+    height: 15px;
+  }
+
+  .tail-lesson {
+    padding: 18px 15px;
+  }
+
+  .tail-lesson h4 {
+    font-size: 21px;
+  }
+
+  .compare-head,
+  .compare-row {
+    grid-template-columns: 1fr 20px 1fr;
+    gap: 8px;
+    font-size: 10px;
+  }
+
+  .compare-head {
+    font-size: 8px;
+  }
+
+  .quote-card {
+    padding: 22px;
+  }
+
+  .quote-card p {
+    font-size: 23px;
+  }
+
+  .progress-box {
+    padding: 20px 16px;
+  }
+
+  .progress-top {
+    font-size: 8px;
+  }
+
+  footer {
+    font-size: 8px;
+  }
+}
+
+/* НОВОЕ РАСПОЛОЖЕНИЕ ЛИНИИ ОТНОШЕНИЙ */
+
+.relationship-layout {
+  display: grid;
+  grid-template-columns: 1fr 260px 1.5fr;
+  gap: 35px;
+  align-items: start;
+  max-width: 1150px;
+  margin: 0 auto 55px;
+}
+
+.relationship-title {
+  padding-top: 15px;
+}
+
+.relationship-title h2 {
+  font: 500 clamp(38px, 4vw, 58px)/1.05
+       'Cormorant Garamond', serif;
+  margin: 0 0 18px;
+}
+
+.relationship-title h2 em {
+  color: var(--gold);
+}
+
+.relationship-title p {
+  font-size: 12px;
+  color: #78695d;
+  line-height: 1.8;
+}
+
+.relationship-layout .line-photo-main {
+  width: 100%;
+}
+
+.relationship-layout .line-photo-main .arcana-photo {
+  width: 100%;
+  height: 330px;
+  margin: 0;
+}
+
+.relationship-items .line-item {
+  grid-template-columns: 75px minmax(0, 1fr);
+  gap: 20px;
+  padding: 18px 0;
+}
+
+.relationship-items .line-item:first-child {
+  padding-top: 10px;
+}
+
+.relationship-items .line-item .number {
+  font-size: 58px;
+}
+
+.relationship-items .line-item h3 {
+  font-size: 27px;
+}
+
+.relationship-items .line-item p {
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* ПЛАНШЕТЫ */
+@media (max-width: 900px) {
+  .relationship-layout {
+    grid-template-columns: 1fr 230px;
+    gap: 25px;
+  }
+
+  .relationship-title {
+    grid-column: 1 / -1;
+  }
+
+  .relationship-items .line-item {
+    grid-template-columns: 65px minmax(0, 1fr);
+  }
+}
+
+/* ТЕЛЕФОНЫ */
+@media (max-width: 520px) {
+  .relationship-layout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .relationship-title {
+    grid-column: auto;
+    padding-top: 0;
+  }
+
+  .relationship-layout .line-photo-main {
+    max-width: 280px;
+    margin: 0 auto;
+  }
+
+  .relationship-layout .line-photo-main .arcana-photo {
+    height: 310px;
+  }
+
+  .relationship-items .line-item {
+    grid-template-columns: 65px minmax(0, 1fr);
+    gap: 18px;
+    padding: 20px 0;
+  }
+}
+
+/* УВЕЛИЧЕНИЕ ФОТОГРАФИИ ЛИНИИ ОТНОШЕНИЙ */
+/* ЛИНИЯ ОТНОШЕНИЙ — КОМПАКТНОЕ ФОТО БЕЗ БЕЛЫХ ПОЛЕЙ */
+
+.relationship-layout {
+  grid-template-columns: minmax(220px, 1fr) 240px minmax(0, 1.5fr) !important;
+}
+
+.relationship-layout .line-photo-main {
+  width: 240px !important;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.relationship-layout .line-photo-main .arcana-photo {
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 9 / 16 !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  overflow: hidden;
+}
+
+.relationship-layout .line-photo-main .arcana-photo img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  background: transparent !important;
+}
+
+/* ЛИНИЯ ОТНОШЕНИЙ — УБИРАЕМ БЕЛЫЕ ПОЛЯ */
+
+.relationship-layout {
+  grid-template-columns: minmax(220px, 1fr) 190px minmax(0, 1.5fr);
+}
+
+.relationship-layout .line-photo-main {
+  width: 190px;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.relationship-layout .line-photo-main .arcana-photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  margin: 0 auto;
+  background: transparent;
+  overflow: hidden;
+}
+
+.relationship-layout .line-photo-main .arcana-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover !important;
+  background: transparent;
+}
+
+/* ПОДНИМАЕМ БЛОК ОБЩЕГО УРОКА */
+
+.line-arcana {
+  margin-bottom: 20px;
+}
+
+#love .quote-card.pale {
+  margin-top: 0;
+}
+
+/* ВЫРАВНИВАНИЕ ЗАГОЛОВКА МАТРИЦА ЕГОРА */
+
+.hero h1 {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.hero h1 span {
+  display: block;
+}
+
+.hero h1 em {
+  display: block;
+  margin-left: -20px;
+}
+
+/* ДЕНЕЖНАЯ ЛИНИЯ — ОДНО ВЕРТИКАЛЬНОЕ ИЗОБРАЖЕНИЕ */
+
+/* ========================================
+   ДЕНЕЖНАЯ ЛИНИЯ — ИСПРАВЛЕННОЕ РАСПОЛОЖЕНИЕ
+======================================== */
+
+.money-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  padding: 55px 12vw 25px;
+  background: #eee5d8;
+  color: var(--ink);
+}
+
+/* Номер раздела */
+.money-section .section-kicker {
+  width: 100%;
+  margin-bottom: 12px;
+  color: #98744d;
+}
+
+/* Заголовок */
+.money-heading {
+  width: 100%;
+  text-align: center;
+  margin: 0 0 18px;
+}
+
+.money-heading h2 {
+  margin: 0;
+  font: 500 clamp(43px, 6vw, 72px)/1.02
+        'Cormorant Garamond', serif;
+}
+
+.money-heading h2 em {
+  color: #98744d;
+}
+
+.money-heading p {
+  margin: 5px 0 0;
+  color: #77706d;
+  font-size: 12px;
+}
+
+/* ФОТО — СРАЗУ ПОД ЗАГОЛОВКОМ */
+.money-section .money-line-image {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin: 0 auto 12px;
+}
+
+.money-section .money-line-image .arcana-photo {
+  width: 360px;
+  max-width: 90%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  margin: 0;
+  overflow: hidden;
+  background: transparent;
+  border: 1px solid #dfcbb5;
+}
+
+.money-section .money-line-image .arcana-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain !important;
+  background: transparent;
+}
+
+/* ФИНАНСОВЫЙ ОРИЕНТИР — ПОД ФОТО */
+.money-section .money-conclusion {
+  width: 100%;
+  max-width: 650px;
+  margin: 12px auto 0;
+  padding: 20px 25px;
+
+  text-align: center;
+  background: #f3eadf;
+  border: 1px solid #c9a477;
+  outline: 1px solid #c9a477;
+  outline-offset: -6px;
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+.money-section .money-conclusion span {
+  display: block;
+  margin-bottom: 5px;
+  font: 22px 'Cormorant Garamond', serif;
+  color: #a77c4f;
+}
+
+.money-section .money-conclusion p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #78695d;
+}
+
+/* УБИРАЕМ ЛИШНЕЕ МЕСТО ПОСЛЕ БЛОКА */
+.money-section + .section {
+  padding-top: 45px;
+}
+
+/* ТЕЛЕФОНЫ */
+@media (max-width: 520px) {
+  .money-section {
+    padding: 40px 7vw 20px;
+  }
+
+  .money-heading h2 {
+    font-size: 43px;
+  }
+
+  .money-section .money-line-image .arcana-photo {
+    width: 290px;
+  }
+
+  .money-section .money-conclusion {
+    padding: 18px 15px;
+  }
+}
+/* ВОЗРАСТНАЯ ЛИНИЯ — БЕЗ ФОТОГРАФИЙ */
+
+.timeline-item .timeline-photo {
+  display: none !important;
+}
+
+/* ФОТОГРАФИИ В БЛОКЕ КАЧЕСТВ — БЕЗ БЕЛЫХ ПОЛЕЙ */
+
+.qualities .arcana-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover !important;
+  object-position: center;
+  background: transparent;
+}
+
+/* КАЧЕСТВА — ПОКАЗЫВАЕМ ФОТО ЦЕЛИКОМ */
+
+.qualities .arcana-photo {
+  width: 100%;
+  height: auto !important;
+  aspect-ratio: 740 / 493;
+  overflow: hidden;
+}
+
+.qualities .arcana-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain !important;
+  object-position: center;
+  background: transparent;
+}
