@@ -1993,3 +1993,139 @@ footer a {
   object-position: center;
   background: transparent;
 }
+
+/* ========================================
+   ИСПРАВЛЕНИЕ МОБИЛЬНОЙ ВЕРСИИ
+======================================== */
+
+@media (max-width: 520px) {
+
+  /* КАРМИЧЕСКИЙ ХВОСТ */
+
+  .tail-block {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "info"
+      "photo"
+      "steps"
+      "lesson";
+    gap: 20px;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .tail-info {
+    width: 100%;
+    padding: 0;
+  }
+
+  .tail-photos {
+    grid-area: photo;
+    grid-row: auto;
+    width: 100%;
+    max-width: 360px;
+    height: auto;
+    justify-self: center;
+    margin: 0 auto;
+  }
+
+  .tail-photos .arcana-photo {
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+    margin: 0;
+    overflow: visible;
+  }
+
+  .tail-photos .arcana-photo img {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: auto;
+    object-fit: contain !important;
+    object-position: center;
+    transform: none;
+  }
+
+  .tail-steps {
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .tail-step {
+    width: 100%;
+  }
+
+
+  /* ЛИНИЯ ОТНОШЕНИЙ */
+
+  .relationship-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-areas:
+      "title"
+      "photo"
+      "items";
+    gap: 25px;
+    width: 100%;
+    margin-bottom: 35px;
+  }
+
+  .relationship-title {
+    grid-area: title;
+    grid-column: auto;
+    width: 100%;
+    padding: 0;
+  }
+
+  .relationship-layout .line-photo-main {
+    grid-area: photo;
+    width: 100%;
+    max-width: 280px;
+    margin: 0 auto;
+  }
+
+  .relationship-layout .line-photo-main .arcana-photo {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 9 / 16 !important;
+    margin: 0 auto !important;
+  }
+
+  .relationship-items {
+    grid-area: items;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .relationship-items .line-item {
+    display: grid;
+    grid-template-columns: 65px minmax(0, 1fr);
+    gap: 15px;
+    width: 100%;
+    padding: 20px 0;
+  }
+
+  .relationship-items .line-item > div {
+    min-width: 0;
+  }
+
+  .relationship-items .line-item p {
+    max-width: 100%;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .relationship-items .line-item h3 {
+    font-size: 26px;
+  }
+
+  /* ОБЩИЕ ОТСТУПЫ */
+
+  #love .quote-card.pale {
+    margin-top: 25px;
+  }
+
+}
